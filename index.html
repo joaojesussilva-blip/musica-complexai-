@@ -1,97 +1,121 @@
-# TEORIA MUSICAL – RESUMO
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz de Música</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #14141f; color: #f1f1f5;
+         display: flex; justify-content: center; padding: 24px; margin: 0; }
+  .card { background: #1f1f2e; border-radius: 16px; padding: 28px; max-width: 520px; width: 100%; }
+  h1 { margin-top: 0; font-size: 1.4rem; }
+  .progress { color: #9a9ab0; font-size: .9rem; margin-bottom: 8px; }
+  .options button { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px 14px;
+         border: 2px solid #35354d; background: #28283c; color: inherit; border-radius: 10px;
+         font-size: 1rem; cursor: pointer; }
+  .options button:hover:enabled { border-color: #7c6cff; }
+  .correct { border-color: #3ecf8e !important; background: #1d3a2d !important; }
+  .wrong { border-color: #ff5c7a !important; background: #3a1d27 !important; }
+  .play, .next { background: #7c6cff; color: white; border: 0; padding: 10px 18px;
+         border-radius: 10px; font-size: 1rem; cursor: pointer; margin-top: 10px; }
+  .play { background: #35354d; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎵 Quiz de Música</h1>
+  <div class="progress" id="progress"></div>
+  <p id="question"></p>
+  <button class="play hidden" id="playBtn">▶ Ouvir som</button>
+  <div class="options" id="options"></div>
+  <button class="next hidden" id="nextBtn">Próxima</button>
+</div>
 
-## 1. Elementos básicos do som
-- **Altura**: quão grave ou agudo é o som (frequência).
-- **Duração**: quanto tempo o som dura.
-- **Intensidade**: volume (forte/fraco).
-- **Timbre**: "cor" do som; permite distinguir instrumentos.
+<script>
+// Frequências das notas (oitava 4)
+const NOTAS = { "Dó": 261.63, "Ré": 293.66, "Mi": 329.63, "Fá": 349.23, "Sol": 392.00, "Lá": 440.00, "Si": 493.88 };
 
-## 2. Notas musicais
-Sete notas naturais: Dó, Ré, Mi, Fá, Sol, Lá, Si
-Cifras: C, D, E, F, G, A, B
+const perguntas = [
+  { q: "Quantas notas tem a escala musical básica?",
+    o: ["5", "7", "9", "12"], c: 1 },
+  { q: "Qual instrumento pertence à família das cordas?",
+    o: ["Flauta", "Trompete", "Violino", "Tambor"], c: 2 },
+  { q: "Quantas cordas tem um violão tradicional?",
+    o: ["4", "5", "6", "8"], c: 2 },
+  { q: "O que significa 'Allegro' em uma partitura?",
+    o: ["Lento", "Rápido e animado", "Muito forte", "Silêncio"], c: 1 },
+  { q: "Quantos tempos dura uma semínima em compasso 4/4?",
+    o: ["1", "2", "3", "4"], c: 0 },
+  { q: "Qual é o nome do instrumento de 88 teclas?",
+    o: ["Acordeão", "Órgão de igreja", "Piano", "Cravo de bolso"], c: 2 },
+  { q: "🔊 Ouça o som. Qual nota foi tocada?",
+    audio: "Lá", o: ["Dó", "Mi", "Lá", "Si"], c: 2 }
+];
 
-- **Sustenido (#)**: sobe meio tom.
-- **Bemol (b)**: desce meio tom.
-- **Bequadro**: cancela o sustenido ou o bemol.
+let i = 0, pontos = 0, ctx;
+const $ = id => document.getElementById(id);
 
-## 3. Pauta e claves
-- **Pauta**: 5 linhas e 4 espaços.
-- **Clave de Sol**: notas médias/agudas (violino, voz feminina, flauta).
-- **Clave de Fá**: notas graves (baixo, violoncelo, mão esquerda do piano).
-- **Clave de Dó**: notas médias (viola).
+function tocar(nota) {
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.value = NOTAS[nota];
+  gain.gain.setValueAtTime(0.4, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 1.5);
+}
 
-## 4. Figuras de valor (duração)
-| Figura        | Valor (em tempos) |
-|---------------|-------------------|
-| Semibreve     | 4                 |
-| Mínima        | 2                 |
-| Semínima      | 1                 |
-| Colcheia      | 1/2               |
-| Semicolcheia  | 1/4               |
-| Fusa          | 1/8               |
-| Semifusa      | 1/16              |
+function mostrar() {
+  const p = perguntas[i];
+  $("progress").textContent = `Pergunta ${i + 1} de ${perguntas.length} · Pontos: ${pontos}`;
+  $("question").textContent = p.q;
+  $("nextBtn").classList.add("hidden");
+  $("playBtn").classList.toggle("hidden", !p.audio);
+  $("playBtn").onclick = () => tocar(p.audio);
+  $("options").innerHTML = "";
+  p.o.forEach((texto, idx) => {
+    const b = document.createElement("button");
+    b.textContent = texto;
+    b.onclick = () => responder(idx);
+    $("options").appendChild(b);
+  });
+}
 
-- Cada figura tem uma **pausa** equivalente (silêncio).
-- **Ponto de aumento**: acrescenta metade do valor da nota.
-- **Ligadura de valor**: soma a duração de notas iguais.
+function responder(idx) {
+  const p = perguntas[i];
+  const botoes = $("options").children;
+  [...botoes].forEach((b, n) => {
+    b.disabled = true;
+    if (n === p.c) b.classList.add("correct");
+  });
+  if (idx === p.c) pontos++;
+  else botoes[idx].classList.add("wrong");
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").textContent = i === perguntas.length - 1 ? "Ver resultado" : "Próxima";
+}
 
-## 5. Ritmo, compasso e andamento
-- **Pulsação**: batida constante da música.
-- **Compasso**: divisão da música em grupos de tempos, separados por barras.
-- **Fórmula de compasso**: 4/4, 3/4, 2/4, 6/8...
-  - Numerador: quantidade de tempos.
-  - Denominador: figura que vale 1 tempo.
-- **Andamento**: velocidade (BPM).
-  - Largo (muito lento), Adagio (lento), Andante (moderado),
-    Allegro (rápido), Presto (muito rápido).
+$("nextBtn").onclick = () => {
+  i++;
+  if (i < perguntas.length) mostrar();
+  else fim();
+};
 
-## 6. Intervalos
-Distância entre duas notas.
-- 2ª (segunda), 3ª (terça), 4ª (quarta), 5ª (quinta), 6ª (sexta), 7ª (sétima), 8ª (oitava).
-- Qualidades: justo, maior, menor, aumentado, diminuto.
-- **Tom** = 2 semitons | **Semitom** = menor distância entre duas notas.
+function fim() {
+  const pct = Math.round(pontos / perguntas.length * 100);
+  $("progress").textContent = "Fim do quiz";
+  $("playBtn").classList.add("hidden");
+  $("nextBtn").textContent = "Jogar de novo";
+  $("question").textContent = `Você acertou ${pontos} de ${perguntas.length} (${pct}%). ` +
+    (pct >= 80 ? "Mandou muito bem! 🎶" : pct >= 50 ? "Bom resultado! 🎵" : "Vale praticar mais! 🎼");
+  $("options").innerHTML = "";
+  $("nextBtn").onclick = () => { i = 0; pontos = 0; $("nextBtn").onclick = proxima; mostrar(); };
+}
+const proxima = $("nextBtn").onclick;
 
-## 7. Escalas
-**Escala maior** (padrão de tons e semitons): T – T – st – T – T – T – st
-- Exemplo (Dó maior): C D E F G A B C
-
-**Escala menor natural**: T – st – T – T – st – T – T
-- Exemplo (Lá menor): A B C D E F G A
-
-Outras: menor harmônica, menor melódica, pentatônica, cromática e modos gregos.
-
-## 8. Armaduras de clave (tonalidade)
-Sustenidos (ordem): Fá, Dó, Sol, Ré, Lá, Mi, Si
-Bemóis (ordem): Si, Mi, Lá, Ré, Sol, Dó, Fá
-- Cada tonalidade maior tem uma **relativa menor** (3 semitons abaixo).
-  - Ex.: Dó maior ↔ Lá menor.
-
-## 9. Acordes
-Conjunto de 3 ou mais notas tocadas juntas.
-- **Tríade maior**: fundamental + 3ª maior + 5ª justa (C – E – G)
-- **Tríade menor**: fundamental + 3ª menor + 5ª justa (C – Eb – G)
-- **Diminuta**: 3ª menor + 5ª diminuta
-- **Aumentada**: 3ª maior + 5ª aumentada
-- **Tétrades**: com 7ª (C7, Cmaj7, Cm7)
-
-## 10. Campo harmônico maior
-| Grau | I   | II  | III | IV  | V   | VI  | VII  |
-|------|-----|-----|-----|-----|-----|-----|------|
-| Tipo | Maj | min | min | Maj | Maj | min | dim  |
-| Dó   | C   | Dm  | Em  | F   | G   | Am  | Bdim |
-
-Funções:
-- **Tônica** (I, III, VI): repouso
-- **Subdominante** (II, IV): movimento
-- **Dominante** (V, VII): tensão que pede resolução
-
-## 11. Dinâmica e expressão
-- pp (pianíssimo), p (piano), mp, mf, f (forte), ff (fortíssimo)
-- Crescendo (<) e Decrescendo (>)
-- Staccato (curto), Legato (ligado), Fermata (prolonga a nota)
-
-## 12. Sinais de repetição
-- **Ritornelo**: repete um trecho.
-- **D.C. (Da Capo)**: volta ao início.
-- **D.S. (Dal Segno)**: volta ao sinal.
-- **Coda**: final da música.
+mostrar();
+</script>
+</body>
+</html>
