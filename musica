@@ -1,1 +1,97 @@
+# TEORIA MUSICAL – RESUMO
 
+## 1. Elementos básicos do som
+- **Altura**: quão grave ou agudo é o som (frequência).
+- **Duração**: quanto tempo o som dura.
+- **Intensidade**: volume (forte/fraco).
+- **Timbre**: "cor" do som; permite distinguir instrumentos.
+
+## 2. Notas musicais
+Sete notas naturais: Dó, Ré, Mi, Fá, Sol, Lá, Si
+Cifras: C, D, E, F, G, A, B
+
+- **Sustenido (#)**: sobe meio tom.
+- **Bemol (b)**: desce meio tom.
+- **Bequadro**: cancela o sustenido ou o bemol.
+
+## 3. Pauta e claves
+- **Pauta**: 5 linhas e 4 espaços.
+- **Clave de Sol**: notas médias/agudas (violino, voz feminina, flauta).
+- **Clave de Fá**: notas graves (baixo, violoncelo, mão esquerda do piano).
+- **Clave de Dó**: notas médias (viola).
+
+## 4. Figuras de valor (duração)
+| Figura        | Valor (em tempos) |
+|---------------|-------------------|
+| Semibreve     | 4                 |
+| Mínima        | 2                 |
+| Semínima      | 1                 |
+| Colcheia      | 1/2               |
+| Semicolcheia  | 1/4               |
+| Fusa          | 1/8               |
+| Semifusa      | 1/16              |
+
+- Cada figura tem uma **pausa** equivalente (silêncio).
+- **Ponto de aumento**: acrescenta metade do valor da nota.
+- **Ligadura de valor**: soma a duração de notas iguais.
+
+## 5. Ritmo, compasso e andamento
+- **Pulsação**: batida constante da música.
+- **Compasso**: divisão da música em grupos de tempos, separados por barras.
+- **Fórmula de compasso**: 4/4, 3/4, 2/4, 6/8...
+  - Numerador: quantidade de tempos.
+  - Denominador: figura que vale 1 tempo.
+- **Andamento**: velocidade (BPM).
+  - Largo (muito lento), Adagio (lento), Andante (moderado),
+    Allegro (rápido), Presto (muito rápido).
+
+## 6. Intervalos
+Distância entre duas notas.
+- 2ª (segunda), 3ª (terça), 4ª (quarta), 5ª (quinta), 6ª (sexta), 7ª (sétima), 8ª (oitava).
+- Qualidades: justo, maior, menor, aumentado, diminuto.
+- **Tom** = 2 semitons | **Semitom** = menor distância entre duas notas.
+
+## 7. Escalas
+**Escala maior** (padrão de tons e semitons): T – T – st – T – T – T – st
+- Exemplo (Dó maior): C D E F G A B C
+
+**Escala menor natural**: T – st – T – T – st – T – T
+- Exemplo (Lá menor): A B C D E F G A
+
+Outras: menor harmônica, menor melódica, pentatônica, cromática e modos gregos.
+
+## 8. Armaduras de clave (tonalidade)
+Sustenidos (ordem): Fá, Dó, Sol, Ré, Lá, Mi, Si
+Bemóis (ordem): Si, Mi, Lá, Ré, Sol, Dó, Fá
+- Cada tonalidade maior tem uma **relativa menor** (3 semitons abaixo).
+  - Ex.: Dó maior ↔ Lá menor.
+
+## 9. Acordes
+Conjunto de 3 ou mais notas tocadas juntas.
+- **Tríade maior**: fundamental + 3ª maior + 5ª justa (C – E – G)
+- **Tríade menor**: fundamental + 3ª menor + 5ª justa (C – Eb – G)
+- **Diminuta**: 3ª menor + 5ª diminuta
+- **Aumentada**: 3ª maior + 5ª aumentada
+- **Tétrades**: com 7ª (C7, Cmaj7, Cm7)
+
+## 10. Campo harmônico maior
+| Grau | I   | II  | III | IV  | V   | VI  | VII  |
+|------|-----|-----|-----|-----|-----|-----|------|
+| Tipo | Maj | min | min | Maj | Maj | min | dim  |
+| Dó   | C   | Dm  | Em  | F   | G   | Am  | Bdim |
+
+Funções:
+- **Tônica** (I, III, VI): repouso
+- **Subdominante** (II, IV): movimento
+- **Dominante** (V, VII): tensão que pede resolução
+
+## 11. Dinâmica e expressão
+- pp (pianíssimo), p (piano), mp, mf, f (forte), ff (fortíssimo)
+- Crescendo (<) e Decrescendo (>)
+- Staccato (curto), Legato (ligado), Fermata (prolonga a nota)
+
+## 12. Sinais de repetição
+- **Ritornelo**: repete um trecho.
+- **D.C. (Da Capo)**: volta ao início.
+- **D.S. (Dal Segno)**: volta ao sinal.
+- **Coda**: final da música.
